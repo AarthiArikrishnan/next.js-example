@@ -1,25 +1,25 @@
-import { Button } from "@/components/ui/button";
+import HeroSection from "@/components/landing-page/hero-section";
+import FeaturedProducts from "@/components/landing-page/featured-products";
+import RecentlyLaunchedProducts from "@/components/landing-page/recently-launched-products";
+import { Suspense } from "react";
+
+import ProductSkeleton from "@/components/products/product-skeleton";
 
 export default function Home() {
-  return (
-    <div>
-      <span>
-        join thousands of creators sharing their work
-      </span>
-      <h1>Share What you&apos;ve Built, Discover What&apos;s 
-        Launching</h1>
-        <p>
-          A community platform  for creators to showcase their
-          apps, AI tools, SaaS
-           products,and creative projects.Authentic launches,
-            real builders,
-            genuine feedback.
-          
-        </p>
-        <Button>Share Your Project</Button>
-        <Button>Explore Projects</Button>
+    return (
+        <div>
+        <HeroSection />
+        <FeaturedProducts />
 
-    
-      </div>
-  );
+        <Suspense 
+        fallback={
+            <ProductSkeleton />
+           
+            }
+            >
+
+        <RecentlyLaunchedProducts />
+         </Suspense>
+        </div>
+    );
 }
